@@ -15,20 +15,31 @@ interface Props {
 const { project, size } = Astro.props;
 ---
 
-<Image
-  src={icons[project]}
-  alt=""
-  width={size}
-  height={size}
-  densities={[1, 2, 3]}
-  quality={90}
-  loading={size === 64 ? "eager" : "lazy"}
+<span
+  data-project={project}
   class:list={[
-    "shrink-0 bg-[#131c2b] ring-1 ring-[var(--text-primary)]/15",
+    "shrink-0 overflow-hidden bg-[var(--icon-bg)] ring-1 ring-[var(--text-primary)]/10",
     size === 64 ? "rounded-2xl" : "rounded-lg",
-    {
-      "p-2": project === "airtype" && size === 40,
-      "p-3": project === "airtype" && size === 64,
-    },
   ]}
-/>
+>
+  <Image
+    src={icons[project]}
+    alt=""
+    width={size}
+    height={size}
+    densities={[1, 2, 3]}
+    quality={90}
+    loading={size === 64 ? "eager" : "lazy"}
+    class:list={[project === "airtype" && (size === 40 ? "p-2" : "p-3")]}
+  />
+</span>
+
+<style>
+  /* Only the artwork changes contrast, leaving the tile white. */
+  :global(.light) [data-project="airtype"] img {
+    filter: brightness(0.2);
+  }
+  :global(.light) [data-project="active"] img {
+    filter: brightness(0.74) saturate(1.4);
+  }
+</style>
