@@ -1,0 +1,27 @@
+---
+import { Globe, Smartphone } from "@lucide/astro";
+---
+
+<div class="flex flex-wrap items-center gap-2 text-sm font-medium">
+  <a
+    href="https://apps.apple.com/us/app/choklo-pet-care/id6799061792"
+    class="inline-flex items-center gap-2 rounded-lg border border-current px-3 py-2 hover:bg-[var(--accent-tint)]"
+  >
+    <Smartphone size={18} aria-hidden="true" />
+    App Store
+  </a>
+  <a
+    href="https://play.google.com/store/apps/details?id=app.choklo"
+    class="inline-flex items-center gap-2 rounded-lg border border-current px-3 py-2 hover:bg-[var(--accent-tint)]"
+  >
+    <svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+      <path d="m9 5 17 11L9 27V5Z" stroke-width="2.4" />
+      <path d="m9 5 11 17M9 27l11-17" stroke-width="1.8" />
+    </svg>
+    Google Play
+  </a>
+  <a href="https://choklo.app/" class="inline-flex items-center gap-2 px-2 py-2">
+    <Globe size={17} aria-hidden="true" />
+    choklo.app
+  </a>
+</div>

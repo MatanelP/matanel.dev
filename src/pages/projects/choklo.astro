@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import ProjectIcon from "../../components/ProjectIcon.astro";
+import ChokloLinks from "../../components/ChokloLinks.astro";
 import { ArrowLeft, Wind, FileChartColumn, UsersRound, BellRing, Pill, PawPrint } from "@lucide/astro";
 ---
 
@@ -36,19 +37,7 @@ import { ArrowLeft, Wind, FileChartColumn, UsersRound, BellRing, Pill, PawPrint 
             ))
           }
         </div>
-        <div class="flex gap-4">
-          <a
-            href="https://github.com/MatanelP/choklo"
-            target="_blank"
-            class="border border-[var(--accent)] text-[var(--accent)] px-4 py-2 rounded hover:bg-[var(--accent-tint)] transition-colors mono text-sm"
-          >
-            View Source
-          </a>
-        </div>
-
-        <div class="mt-6 text-[var(--text-secondary)] text-sm">
-          <a href="https://choklo.app/">Visit choklo.app</a>
-        </div>
+        <ChokloLinks />
       </header>
 
       <!-- Content -->

@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import ProjectIcon from "../components/ProjectIcon.astro";
+import ChokloLinks from "../components/ChokloLinks.astro";
 
 const projects = [
   {
@@ -10,7 +11,7 @@ const projects = [
       "Keep track of medication, weight, and breathing rates for each pet. Share the history with family so everyone can see when the last dose was given.",
     slug: "choklo",
     tags: ["Flutter", "Firebase", "Android", "iOS"],
-    github: "https://github.com/MatanelP/choklo",
+    github: null,
     featured: true,
   },
   {
@@ -295,6 +296,7 @@ const skills = [
                 <p class="text-[var(--text-secondary)] text-base">
                   {project.description}
                 </p>
+                {project.slug === "choklo" && <ChokloLinks />}
                 {project.tags && project.tags.length > 0 && (
                   <ul class="flex flex-wrap gap-2 mt-1">
                     {project.tags.map((tag) => (
