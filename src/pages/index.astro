@@ -1,55 +1,63 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
+import ProjectIcon from "../components/ProjectIcon.astro";
 
 const projects = [
   {
     title: "Choklo",
     description:
-      "Your pet's personal health assistant - medication reminders that actually work, breathing rate monitoring (even using your phone's microphone), and multi-pet management. Because they can't set their own alarms.",
-    href: "/projects/choklo",
+      "Keep track of medication, weight, and breathing rates for each pet. Share the history with family so everyone can see when the last dose was given.",
+    slug: "choklo",
     tags: ["Flutter", "Firebase", "Android", "iOS"],
-    icon: "/images/projects/choklo-icon.png",
     github: "https://github.com/MatanelP/choklo",
     featured: true,
   },
   {
     title: "AirType",
     description:
-      "Turn your voice into text anywhere on your computer with a single hotkey. Works offline with local Whisper AI, supports English and Hebrew, and lives quietly in your system tray until you need it.",
-    href: "/projects/airtype",
+      "Dictate in English or Hebrew in any desktop app. A hotkey starts recording, and AirType sends the audio for cloud transcription and inserts the result at your cursor.",
+    slug: "airtype",
     tags: ["Rust", "Tauri", "Whisper AI"],
-    icon: "/images/projects/airtype-icon.png",
     github: "https://github.com/MatanelP/AirType",
     featured: true,
   },
   {
-    title: "ActiveEnv",
+    title: "Active",
     description:
-      "Edit your Flutter apps from the couch using voice commands. Spot a bug on your phone, hold a button, describe the fix, and watch it hot-reload instantly. Brings your own AI agent (Aider, Copilot, Claude).",
-    href: "/projects/active",
+      "Describe a bug while testing a Flutter app on your phone. Active pairs your instructions with a screenshot and widget details so your coding agent can find and edit the right code.",
+    slug: "active",
     tags: ["Flutter", "Rust", "Whisper AI"],
-    icon: "/images/projects/activeenv-icon.png",
     github: "https://github.com/MatanelP/active",
     featured: true,
   },
   {
     title: "NetStat",
     description:
-      "Real-time network speed right in your Android status bar - beautifully designed with a live graph, Material You theming, and endless customization. Know your connection at a glance.",
-    href: "/projects/netstat",
+      "See live upload and download speeds in the Android status bar. Open the graph to check how your connection changed over the last minute.",
+    slug: "netstat",
     tags: ["Kotlin", "Android", "Material 3"],
-    icon: "/images/projects/netstat-icon.png",
     github: "https://github.com/MatanelP/net-stat",
     featured: true,
   },
-];
+] as const;
 
 const experience = [
   {
+    title: "AI Engineer",
+    company: "HARMAN (Samsung)",
+    range: "2025 - Present",
+    points: [
+      "Built AI agents, the software that runs them, and two Model Context Protocol (MCP) servers that connect them to product tools",
+      "Designed automated evaluations to test agents before release and monitor their performance in production",
+      "Built a workflow that turns written requirements into pull requests, with human review at key steps",
+      "Built a service that distributes updates to agents, skills, and workflows across 118+ repositories while preserving each team's local settings",
+    ],
+  },
+  {
     title: "Software Engineer",
     company: "HARMAN",
-    range: "Mar 2023 - Present",
+    range: "Mar 2023 - 2025",
     points: [
       "Led development of the Onboard Orchestrator (Rust) - central engine for Software-Defined Vehicle (SDV) software deployment",
       "Architected Vehicle Twin Manager - real-time vehicle data streaming with MQTT and VSS",
@@ -88,8 +96,12 @@ const experience = [
 
 const skills = [
   {
+    category: "AI engineering",
+    items: ["Agent orchestration", "MCP servers", "Agent evaluation", "Monitoring"],
+  },
+  {
     category: "Languages",
-    items: ["Rust", "C/C++", "Python", "Java", "Kotlin", "Dart"],
+    items: ["Rust", "Python", "C/C++", "TypeScript", "Java", "Kotlin", "Dart"],
   },
   {
     category: "Frameworks",
@@ -100,10 +112,11 @@ const skills = [
     items: ["Linux", "QNX", "Android", "Docker", "Podman"],
   },
   { category: "Protocols", items: ["MQTT", "gRPC", "Protobuf", "REST"] },
+  { category: "DevOps", items: ["GitHub Actions", "Jenkins", "Git"] },
 ];
 ---
 
-<Layout title="Matanel Pataky | Software Engineer">
+<Layout title="Matanel Pataky | AI Engineer">
   <Header />
 
   <main class="px-6 lg:px-12">
@@ -122,12 +135,12 @@ const skills = [
       <h2
         class="text-4xl md:text-6xl lg:text-7xl font-bold text-[var(--text-secondary)] mb-8"
       >
-        I solve problems with code.
+        I build AI agents.
       </h2>
       <p class="text-[var(--text-secondary)] max-w-xl text-xl mb-12">
-        I'm a software engineer who loves technology and turning complex
-        problems into clean, reliable solutions. From embedded systems to
-        backend services to mobile apps, I build tools that make life easier.
+        I'm an AI engineer at HARMAN with a background in systems programming.
+        I build the tools agents use and the tests that tell us when they're
+        ready to ship.
       </p>
       <div class="flex gap-4">
         <a
@@ -173,28 +186,33 @@ const skills = [
         </div>
         <div class="space-y-5 text-[var(--text-secondary)] text-lg">
         <p>
-          I'm a software engineer who builds tools that make developers' lives
-          easier and systems that just work. My foundation in the field began
-          with a B.Sc. in Computer Science from the
+          I got my start in systems programming, writing software to update
+          vehicle computers over the air. That work got me in the habit of
+          thinking about what happens when a job stops halfway through.
+        </p>
+        <p>
+          Today I build AI agents at HARMAN. One of my projects takes a
+          written requirement all the way to a pull request. Agents plan,
+          write, and review the code, with people approving key decisions.
+          I built checks that flag stalled runs so the team knows when to
+          step in.
+        </p>
+        <p>
+          My side projects usually start with something I wish I had.
+          I built Choklo to keep track of my cat's medication. With Active,
+          I can describe a bug out loud while testing a Flutter app on my
+          phone and send my coding agent a screenshot along with the request.
+        </p>
+        <p>
+          I have a B.Sc. in Computer Science from the
           <span class="text-[var(--text-primary)]"
             >Hebrew University of Jerusalem</span
           >.
         </p>
-        <p>
-          I care deeply about the craft: clean code, solid architecture, and
-          automation. Whether I'm using Rust, Flutter, Java or TypeScript, I
-          focus on picking the right tool for the job to build solutions that
-          are maintainable and reliable.
-        </p>
-        <p>
-          That mindset extends to my personal projects, too - whether it's an
-          app to remind me to give my cat his medication or a custom AI tool
-          that lets me redesign an entire mobile app from my couch.
-        </p>
 
         <div class="pt-6">
           <p class="text-[var(--text-primary)] mb-4 text-lg">
-            Technologies I've been working with:
+            Skills and technologies
           </p>
           <div class="grid grid-cols-2 gap-4 group/skills">
             {
@@ -236,16 +254,10 @@ const skills = [
               <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-[var(--bg-secondary)]/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
               <div class="relative z-10 flex flex-col gap-3 p-4 lg:p-6 transition-all lg:group-hover/list:opacity-50 lg:hover:!opacity-100">
                 <div class="flex items-center gap-4">
-                  {project.icon && (
-                    <img
-                      src={project.icon}
-                      alt={project.title + " icon"}
-                      class="w-10 h-10 rounded-lg shrink-0"
-                    />
-                  )}
+                  <ProjectIcon project={project.slug} size={40} />
                   <h3 class="text-[var(--text-primary)] text-xl font-semibold leading-tight">
                     <a
-                      href={project.href}
+                      href={`/projects/${project.slug}`}
                       class="group/link hover:text-[var(--accent)] transition-colors inline-flex items-baseline"
                     >
                       <span>{project.title}</span>

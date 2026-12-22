@@ -1,6 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
+import ProjectIcon from "../../components/ProjectIcon.astro";
+import { ArrowLeft, Keyboard, Mic, TextCursorInput, LockKeyhole, Languages, Feather, AppWindow } from "@lucide/astro";
 ---
 
 <Layout title="AirType | Voice-to-Text Anywhere">
@@ -12,23 +14,18 @@ import Header from "../../components/Header.astro";
       <header class="mb-12">
         <a
           href="/#projects"
-          class="text-[var(--accent)] mono text-sm hover:underline mb-4 inline-block"
+          class="text-[var(--accent)] mono text-sm hover:underline mb-4 inline-flex items-center gap-2"
         >
-          ← Back to Projects
+          <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
         </a>
         <div class="flex items-center gap-4 mb-4">
-          <img
-            src="/images/projects/airtype-icon.png"
-            alt="AirType icon"
-            class="w-16 h-16 rounded-2xl"
-          />
+          <ProjectIcon project="airtype" size={64} />
           <h1 class="text-4xl md:text-5xl font-bold text-[var(--text-primary)]">
             AirType
           </h1>
         </div>
         <p class="text-xl text-[var(--text-secondary)] mb-6">
-          Turn your voice into text anywhere on your computer - offline,
-          private, instant.
+          Dictate in English or Hebrew wherever you're typing on your desktop.
         </p>
         <div class="flex flex-wrap gap-2 mb-6">
           {
@@ -50,8 +47,9 @@ import Header from "../../components/Header.astro";
         </div>
 
         <div class="mt-6 text-[var(--text-secondary)] text-sm">
-          <span class="text-[var(--accent)] mono">Status:</span> In active development
-          · Download coming soon
+          <a href="https://github.com/MatanelP/AirType/releases/latest">
+            Download for Linux, macOS, or Windows
+          </a>
         </div>
       </header>
 
@@ -59,13 +57,12 @@ import Header from "../../components/Header.astro";
       <section class="prose prose-invert max-w-none">
         <div class="bg-[var(--bg-secondary)] rounded-lg p-6 mb-8">
           <h2 class="text-2xl font-bold text-[var(--text-primary)] mt-0 mb-4">
-            The Pitch
+            Desktop dictation
           </h2>
           <p class="text-[var(--text-secondary)] mb-0">
-            Press a hotkey. Speak. Your words appear wherever your cursor is -
-            in any app, on any screen. Run it fully offline with local Whisper
-            AI, or connect your OpenAI API key for premium streaming accuracy.
-            Your choice, your data.
+            Press a hotkey in your editor, browser, or chat window and speak.
+            When you stop recording, AirType sends the audio to the configured
+            cloud provider and inserts the transcript at your cursor.
           </p>
         </div>
 
@@ -75,7 +72,7 @@ import Header from "../../components/Header.astro";
 
         <div class="grid md:grid-cols-3 gap-4 mb-8">
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5 text-center">
-            <div class="text-4xl mb-3">🎤</div>
+            <Keyboard class="project-icon mx-auto mb-3" size={32} aria-hidden="true" />
             <h3 class="text-[var(--text-primary)] font-semibold mb-2">
               1. Press Your Hotkey
             </h3>
@@ -85,7 +82,7 @@ import Header from "../../components/Header.astro";
           </div>
 
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5 text-center">
-            <div class="text-4xl mb-3">🗣️</div>
+            <Mic class="project-icon mx-auto mb-3" size={32} aria-hidden="true" />
             <h3 class="text-[var(--text-primary)] font-semibold mb-2">
               2. Speak
             </h3>
@@ -95,12 +92,12 @@ import Header from "../../components/Header.astro";
           </div>
 
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5 text-center">
-            <div class="text-4xl mb-3">⌨️</div>
+            <TextCursorInput class="project-icon mx-auto mb-3" size={32} aria-hidden="true" />
             <h3 class="text-[var(--text-primary)] font-semibold mb-2">
               3. Text Appears
             </h3>
             <p class="text-[var(--text-secondary)] text-sm mb-0">
-              Release and your words type themselves
+              Stop recording to transcribe and insert the text
             </p>
           </div>
         </div>
@@ -111,21 +108,19 @@ import Header from "../../components/Header.astro";
 
         <div class="space-y-4 mb-8">
           <div class="flex gap-4">
-            <div class="text-[var(--accent)] text-2xl shrink-0">🔒</div>
+            <LockKeyhole class="project-icon" size={24} aria-hidden="true" />
             <div>
               <h3 class="text-[var(--text-primary)] font-semibold mb-1">
-                100% Offline Option
+                API Key Storage
               </h3>
               <p class="text-[var(--text-secondary)] text-sm mb-0">
-                Local Whisper AI runs entirely on your machine. Your voice never
-                touches the cloud - perfect for sensitive work, legal docs,
-                medical notes, or just privacy-conscious users.
+                AirType stores provider keys in your operating system's keychain.
               </p>
             </div>
           </div>
 
           <div class="flex gap-4">
-            <div class="text-[var(--accent)] text-2xl shrink-0">🌍</div>
+            <Languages class="project-icon" size={24} aria-hidden="true" />
             <div>
               <h3 class="text-[var(--text-primary)] font-semibold mb-1">
                 Multilingual
@@ -138,21 +133,20 @@ import Header from "../../components/Header.astro";
           </div>
 
           <div class="flex gap-4">
-            <div class="text-[var(--accent)] text-2xl shrink-0">⚡</div>
+            <Feather class="project-icon" size={24} aria-hidden="true" />
             <div>
               <h3 class="text-[var(--text-primary)] font-semibold mb-1">
                 Lightweight
               </h3>
               <p class="text-[var(--text-secondary)] text-sm mb-0">
-                Built with Tauri + Rust, not Electron. The entire app is under
-                10MB (vs 150MB+ for typical desktop apps). Near-zero CPU when
-                idle.
+                AirType runs in the system tray. A small floating indicator
+                shows when the microphone is recording.
               </p>
             </div>
           </div>
 
           <div class="flex gap-4">
-            <div class="text-[var(--accent)] text-2xl shrink-0">🎯</div>
+            <AppWindow class="project-icon" size={24} aria-hidden="true" />
             <div>
               <h3 class="text-[var(--text-primary)] font-semibold mb-1">
                 Works Anywhere
@@ -167,30 +161,27 @@ import Header from "../../components/Header.astro";
         </div>
 
         <h2 class="text-2xl font-bold text-[var(--text-primary)] mb-4">
-          Two Modes
+          Cloud Transcription
         </h2>
         <div class="grid md:grid-cols-2 gap-4 mb-8">
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5">
             <h3 class="text-[var(--accent)] mono text-sm mb-2">
-              FREE - Local Whisper
+              English
             </h3>
             <ul class="text-[var(--text-secondary)] text-sm space-y-1 mb-0">
-              <li>• Completely offline</li>
-              <li>• Download model once (75MB - 3GB)</li>
-              <li>• Great accuracy</li>
-              <li>• No API costs ever</li>
+              <li>• Use the shared RunPod endpoint or your own</li>
+              <li>• Optionally switch to OpenAI's whisper-1 model</li>
+              <li>• Enable spoken punctuation and capitalization cleanup</li>
             </ul>
           </div>
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5">
             <h3 class="text-[var(--accent)] mono text-sm mb-2">
-              PREMIUM - OpenAI Realtime
+              Hebrew
             </h3>
-            <ul class="text-[var(--text-secondary)] text-sm space-y-1 mb-0">
-              <li>• Live streaming transcription</li>
-              <li>• Best-in-class accuracy</li>
-              <li>• Bring your own API key</li>
-              <li>• Pay per use</li>
-            </ul>
+            <p class="text-[var(--text-secondary)] text-sm mb-0">
+              The Hebrew hotkey always uses the ivrit-ai model on RunPod,
+              even when you select a different provider for English.
+            </p>
           </div>
         </div>
 
@@ -208,8 +199,8 @@ import Header from "../../components/Header.astro";
           <li class="flex">
             <span class="text-[var(--accent)] mr-3">▸</span>
             <span
-              ><strong class="text-[var(--text-primary)]">whisper-rs</strong> - Rust
-              bindings to whisper.cpp for local ML inference</span
+              ><strong class="text-[var(--text-primary)]">reqwest</strong> - Sends
+              recorded audio to the selected transcription provider</span
             >
           </li>
           <li class="flex">
@@ -229,8 +220,8 @@ import Header from "../../components/Header.astro";
           <li class="flex">
             <span class="text-[var(--accent)] mr-3">▸</span>
             <span
-              ><strong class="text-[var(--text-primary)]">WebSocket</strong> - OpenAI
-              Realtime API for premium streaming mode</span
+              ><strong class="text-[var(--text-primary)]">keyring</strong> - Accesses
+              the operating system's credential store</span
             >
           </li>
         </ul>
@@ -239,11 +230,9 @@ import Header from "../../components/Header.astro";
           class="bg-[var(--accent-tint)] border border-[var(--accent)]/30 rounded-lg p-5"
         >
           <p class="text-[var(--text-secondary)] mb-0 text-sm">
-            <strong class="text-[var(--accent)]">Why I built this:</strong> I wanted
-            voice typing that worked everywhere without sending my audio to the cloud.
-            Existing solutions were either web-only, required subscriptions, or were
-            bloated Electron apps. AirType is what I wanted: fast, private, and it
-            just works.
+            For short notes, hold the hotkey while you speak and release it
+            to finish. For longer passages, switch to toggle mode and press
+            once to start and again to stop.
           </p>
         </div>
       </section>

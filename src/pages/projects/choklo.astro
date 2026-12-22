@@ -1,6 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
+import ProjectIcon from "../../components/ProjectIcon.astro";
+import { ArrowLeft, Wind, FileChartColumn, UsersRound, BellRing, Pill, PawPrint } from "@lucide/astro";
 ---
 
 <Layout title="Choklo | Pet Health Companion">
@@ -12,23 +14,18 @@ import Header from "../../components/Header.astro";
       <header class="mb-12">
         <a
           href="/#projects"
-          class="text-[var(--accent)] mono text-sm hover:underline mb-4 inline-block"
+          class="text-[var(--accent)] mono text-sm hover:underline mb-4 inline-flex items-center gap-2"
         >
-          ← Back to Projects
+          <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
         </a>
         <div class="flex items-center gap-4 mb-4">
-          <img
-            src="/images/projects/choklo-icon.png"
-            alt="Choklo icon"
-            class="w-16 h-16 rounded-2xl"
-          />
+          <ProjectIcon project="choklo" size={64} />
           <h1 class="text-4xl md:text-5xl font-bold text-[var(--text-primary)]">
             Choklo
           </h1>
         </div>
         <p class="text-xl text-[var(--text-secondary)] mb-6">
-          Your pet's personal health assistant - because they can't set their
-          own alarms.
+          A shared record of your pet's medication, weight, and breathing rate.
         </p>
         <div class="flex flex-wrap gap-2 mb-6">
           {
@@ -50,8 +47,7 @@ import Header from "../../components/Header.astro";
         </div>
 
         <div class="mt-6 text-[var(--text-secondary)] text-sm">
-          <span class="text-[var(--accent)] mono">Status:</span> In active development
-          · App Store release TBD
+          <a href="https://choklo.app/">Visit choklo.app</a>
         </div>
       </header>
 
@@ -78,7 +74,7 @@ import Header from "../../components/Header.astro";
 
         <div class="grid md:grid-cols-2 gap-6 mb-8">
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5">
-            <div class="text-3xl mb-3">🫁</div>
+            <Wind class="project-icon mb-3" size={32} aria-hidden="true" />
             <h3 class="text-[var(--text-primary)] font-semibold mb-2">
               Breathing Monitor
             </h3>
@@ -91,7 +87,7 @@ import Header from "../../components/Header.astro";
           </div>
 
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5">
-            <div class="text-3xl mb-3">📊</div>
+            <FileChartColumn class="project-icon mb-3" size={32} aria-hidden="true" />
             <h3 class="text-[var(--text-primary)] font-semibold mb-2">
               Vet-Ready Reports
             </h3>
@@ -103,7 +99,7 @@ import Header from "../../components/Header.astro";
           </div>
 
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5">
-            <div class="text-3xl mb-3">👨‍👩‍👧</div>
+            <UsersRound class="project-icon mb-3" size={32} aria-hidden="true" />
             <h3 class="text-[var(--text-primary)] font-semibold mb-2">
               Shared Care
             </h3>
@@ -115,19 +111,18 @@ import Header from "../../components/Header.astro";
           </div>
 
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5">
-            <div class="text-3xl mb-3">💊</div>
+            <BellRing class="project-icon mb-3" size={32} aria-hidden="true" />
             <h3 class="text-[var(--text-primary)] font-semibold mb-2">
-              Bulletproof Reminders
+              Medication Reminders
             </h3>
             <p class="text-[var(--text-secondary)] text-sm mb-0">
-              Notifications that won't let you forget. Auto-snooze keeps buzzing
-              until you confirm the dose. Survives app kills, phone restarts,
-              and aggressive battery optimizers.
+              Get dose reminders on your phone and review your pet's schedule
+              on the web. The browser shows the schedule without sending alerts.
             </p>
           </div>
 
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5">
-            <div class="text-3xl mb-3">📦</div>
+            <Pill class="project-icon mb-3" size={32} aria-hidden="true" />
             <h3 class="text-[var(--text-primary)] font-semibold mb-2">
               Medication Inventory
             </h3>
@@ -139,7 +134,7 @@ import Header from "../../components/Header.astro";
           </div>
 
           <div class="bg-[var(--bg-secondary)] rounded-lg p-5">
-            <div class="text-3xl mb-3">🐾</div>
+            <PawPrint class="project-icon mb-3" size={32} aria-hidden="true" />
             <h3 class="text-[var(--text-primary)] font-semibold mb-2">
               Multi-Pet Management
             </h3>

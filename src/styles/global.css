@@ -23,7 +23,7 @@
   --bg-tertiary: #c4c4c4;
   --text-primary: #1e293b;
   --text-secondary: #475569;
-  --accent: #0d9488;
+  --accent: #0f6861;
   --accent-tint: rgba(13, 148, 136, 0.1);
   --spotlight-color: rgba(13, 148, 136, 0.08);
   --spotlight-mid: rgba(13, 148, 136, 0.04);
@@ -92,6 +92,12 @@ pre {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
+}
+
+.project-icon {
+  color: var(--accent);
+  stroke-width: 1.75;
+  flex-shrink: 0;
 }
 
 /* Theme toggle icons */

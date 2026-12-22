@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import active from "../assets/projects/active.png";
+import airtype from "../assets/projects/airtype.png";
+import choklo from "../assets/projects/choklo.png";
+import netstat from "../assets/projects/netstat.png";
+
+const icons = { active, airtype, choklo, netstat };
+
+interface Props {
+  project: keyof typeof icons;
+  size: 40 | 64;
+}
+
+const { project, size } = Astro.props;
+---
+
+<Image
+  src={icons[project]}
+  alt=""
+  width={size}
+  height={size}
+  densities={[1, 2, 3]}
+  quality={90}
+  loading={size === 64 ? "eager" : "lazy"}
+  class:list={[
+    "shrink-0 bg-[#131c2b] ring-1 ring-[var(--text-primary)]/15",
+    size === 64 ? "rounded-2xl" : "rounded-lg",
+    {
+      "p-2": project === "airtype" && size === 40,
+      "p-3": project === "airtype" && size === 64,
+    },
+  ]}
+/>
